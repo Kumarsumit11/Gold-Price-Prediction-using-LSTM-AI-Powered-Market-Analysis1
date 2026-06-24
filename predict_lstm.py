@@ -3,7 +3,21 @@ import numpy as np
 import pandas as pd
 import joblib
 import tensorflow as tf
+import yfinance as yf
 from live_data import get_live_gold_data
+
+SYMBOL = "GC=F"
+
+
+def get_live_price(fallback):
+    """Return Yahoo's real-time quote; fall back to the last candle close."""
+    try:
+        price = yf.Ticker(SYMBOL).fast_info["last_price"]
+        if price:
+            return float(price)
+    except Exception:
+        pass
+    return float(fallback)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -54,9 +68,13 @@ def predict_latest_lstm():
 
     latest_rows = df.tail(LOOKBACK)
 
-    current_price = float(
+    # Last completed 15-min candle close (what the model predicts from)
+    last_close = float(
         latest_rows.iloc[-1]["Close"]
     )
+
+    # Real-time Yahoo quote for display (falls back to last_close)
+    current_price = get_live_price(last_close)
 
     X_latest = latest_rows[FEATURES].values
 
@@ -73,10 +91,10 @@ def predict_latest_lstm():
         SCALER_Y.inverse_transform(pred_scaled)[0][0]
     )
 
-    change = predicted_price - current_price
+    change = predicted_price - last_close
 
     change_percent = (
-        change / current_price
+        change / last_close
     ) * 100
 
     if change_percent > 0.2:
@@ -101,6 +119,7 @@ def predict_latest_lstm():
 
     return {
         "current_price": round(current_price, 2),
+        "last_close": round(last_close, 2),
         "predicted_price": round(predicted_price, 2),
         "change": round(change, 2),
         "change_percent": round(change_percent, 4),
