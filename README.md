@@ -185,9 +185,20 @@ http://localhost:5173
 
 ><img width="1898" height="882" alt="image" src="https://github.com/user-attachments/assets/0c01956e-373d-4a45-aa89-8ff4a27ed9da" />
 
+---
+### Price Chart
+
+> <img width="1778" height="623" alt="image" src="https://github.com/user-attachments/assets/37fb8d4b-3421-4b8a-907f-476453f8ebb8" />
+
 
 ---
 
+### Technical Indicators
+
+> <img width="1792" height="619" alt="image" src="https://github.com/user-attachments/assets/28ce614f-c705-44e4-8d72-5db0e9349c77" />
+
+
+---
 # Future Improvements
 
 - Real-time WebSocket Price Streaming
