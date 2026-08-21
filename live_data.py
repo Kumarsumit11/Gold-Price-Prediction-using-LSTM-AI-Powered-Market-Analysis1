@@ -15,7 +15,7 @@ def get_live_gold_data():
         auto_adjust=True,
         progress=False
     )
-
+#fixed mulitple reports
     # Fix MultiIndex columns
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
