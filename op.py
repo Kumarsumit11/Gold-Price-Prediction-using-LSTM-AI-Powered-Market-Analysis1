@@ -9,7 +9,7 @@ from predict_lstm import (
     get_indicators,
     get_market_factors
 )
-# gold predeiction model dfiuh ifdhuujkhgu igiuygt 
+# gold predeiction model dfiuh ifdhuujkhgu fyttf 7u7u
 app = FastAPI(
     title="Gold Price Prediction API",
     description="Gold 15-minute forecasting backend with LSTM",
